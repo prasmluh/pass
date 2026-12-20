@@ -17,9 +17,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
-      - name: Install SDK & NDK
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;26.1.10909125"
       - name: Install cargo-apk
         run: cargo install cargo-apk --locked
       - name: Siapkan keystore
@@ -33,8 +30,10 @@ jobs:
           echo "CARGO_APK_RELEASE_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
       - name: Build
         run: |
-          export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/26.1.10909125"
-          export ANDROID_NDK_HOME="$ANDROID_NDK_ROOT"
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME"
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          echo "NDK: $ANDROID_NDK_ROOT"
           cargo apk build --release --lib
       - uses: actions/upload-artifact@v4
         with:
