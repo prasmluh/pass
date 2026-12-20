@@ -1,0 +1,34 @@
+[package]
+name = "securevault"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["android-native-activity", "glow"] }
+winit = { version = "0.30", features = ["android-native-activity"] }
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3   # penting: Argon2 sangat lambat tanpa optimasi
+lto = true
+strip = true
+
+[package.metadata.android]
+package = "com.example.securevault"
+apk_name = "securevault"
+build_targets = ["aarch64-linux-android"]
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 34
+
+[package.metadata.android.application]
+label = "SecureVault"
+debuggable = false
